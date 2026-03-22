@@ -5,6 +5,9 @@ Rails.application.routes.draw do
 
   resources :apps, only: [ :index, :show ]
 
-  # Catch all unmatched routes and return a JSON 404
+  # Catch all unmatched routes and return a JSON 404.
+  # Root must be listed explicitly — the glob "*unmatched" requires at least
+  # one path segment and won't match "/".
+  root to: "application#not_found"
   match "*unmatched", to: "application#not_found", via: :all
 end
