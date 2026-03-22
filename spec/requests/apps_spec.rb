@@ -76,4 +76,16 @@ RSpec.describe "Apps API", type: :request do
       expect(json["error"]).to eq("App not found")
     end
   end
+
+  describe "error handling" do
+    it "returns 500 as JSON when an unexpected error occurs" do
+      allow(App).to receive(:find).and_raise(StandardError, "something went wrong")
+
+      get "/apps/1"
+
+      expect(response).to have_http_status(:internal_server_error)
+      json = JSON.parse(response.body)
+      expect(json["error"]).to eq("Internal server error")
+    end
+  end
 end
