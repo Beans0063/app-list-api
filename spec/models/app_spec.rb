@@ -30,5 +30,9 @@ RSpec.describe App, type: :model do
     it "returns nothing when there are no matches" do
       expect(App.search("xyz_no_match")).to be_empty
     end
+
+    it "safely handles SQL LIKE wildcards in search input" do
+      expect(App.search("%")).to be_empty
+    end
   end
 end

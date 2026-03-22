@@ -1,9 +1,9 @@
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  get "up" => "health#show", as: :rails_health_check
 
-  get "up" => "rails/health#show", as: :rails_health_check
-
-  resources :apps, only: [ :index, :show ]
+  namespace :v1 do
+    resources :apps, only: [ :index, :show ]
+  end
 
   # Catch all unmatched routes and return a JSON 404.
   # Root must be listed explicitly — the glob "*unmatched" requires at least
