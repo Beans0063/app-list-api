@@ -4,4 +4,7 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
   resources :apps, only: [ :index, :show ]
+
+  # Catch all unmatched routes and return a JSON 404
+  match "*unmatched", to: "application#not_found", via: :all
 end

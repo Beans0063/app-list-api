@@ -77,6 +77,16 @@ RSpec.describe "Apps API", type: :request do
     end
   end
 
+  describe "unmatched routes" do
+    it "returns 404 as JSON for an unknown path" do
+      get "/unknown/path"
+
+      expect(response).to have_http_status(:not_found)
+      json = JSON.parse(response.body)
+      expect(json["error"]).to eq("App not found")
+    end
+  end
+
   describe "error handling" do
     it "returns 500 as JSON when an unexpected error occurs" do
       allow(App).to receive(:find).and_raise(StandardError, "something went wrong")
