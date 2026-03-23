@@ -1,6 +1,6 @@
 # App List API
 
-A Rails API that vends a list of apps in JSON format, designed to be consumed by browser-based and iOS clients. Built as part of a take-home engineering exercise.
+A Rails API that vends a list of apps in JSON format, designed to be consumed by browser-based and iOS clients.
 
 ## Requirements
 
@@ -31,9 +31,9 @@ All endpoints are namespaced under `/v1/`.
 | `GET` | `/v1/apps` | List all apps (paginated) |
 | `GET` | `/v1/apps?q=search` | Search apps by name or tagline |
 | `GET` | `/v1/apps/:id` | Fetch a single app |
-| `GET` | `/up` | Health check (verifies DB connectivity) |
+| `GET` | `/up` | Health check
 
-### Try it out
+### Example Requests
 
 ```bash
 # List all apps
@@ -119,7 +119,7 @@ All errors return a JSON object with an `error` key.
 bundle exec rspec
 ```
 
-32 examples covering request specs for all endpoints (pagination, search, input validation, error handling, health check) and model specs for validations and the search scope.
+Covers request specs for all endpoints (pagination, search, input validation, error handling, health check) and model specs for validations and the search scope.
 
 ## Linting and Security
 
@@ -131,7 +131,13 @@ bundle exec brakeman -q
 bundle exec rubocop
 ```
 
-Both pass with zero warnings.
+## CI
+
+GitHub Actions runs on every push to `main` and on pull requests:
+
+- **Tests** — RSpec suite with database setup
+- **Security** — Brakeman (static analysis) and bundler-audit (gem vulnerabilities)
+- **Linting** — RuboCop for consistent style
 
 ## Project Structure
 
