@@ -1,6 +1,6 @@
 class HealthController < ApplicationController
   def show
-    ActiveRecord::Base.connection.active?
+    raise "Database unavailable" unless ActiveRecord::Base.connection.active?
     render json: { status: "ok" }, status: :ok
   rescue StandardError => e
     logger.error("event=health_check_failed reason=\"#{e.message}\"")

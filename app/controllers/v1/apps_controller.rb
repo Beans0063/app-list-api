@@ -9,7 +9,7 @@ module V1
 
     def index
       apps = params[:q].present? ? App.search(params[:q]) : App.all
-      apps = apps.order(:id)
+      apps = apps.order(:name)
 
       total = apps.count
       paginated = apps.offset(offset).limit(per_page)

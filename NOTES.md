@@ -171,6 +171,10 @@ Brakeman (security scanning) and RuboCop (style linting) both pass with zero war
 ### What I Would Add With More Time
 
 - **Full-text search** — PostgreSQL `pg_search` with trigram indexes
+- **Log injection defense** — sanitize user input interpolated into structured log lines to prevent forged `key=value` entries from polluting dashboards or triggering false alerts
+- **Rate limiting** — `rack-attack` middleware to throttle abusive clients and protect against API abuse
+- **Content-type negotiation** — enforce `Accept: application/json` and return 406 for unsupported media types
+- **Cursor-based pagination** — for infinite-scroll clients where arbitrary page access isn't needed (see Pagination section above for tradeoff discussion)
 - **Image upload endpoint** — `POST /apps/:id/image` storing to S3, returning CDN URL
 - **Docker / containerization** — for reproducible deployment
 - **OpenAPI / Swagger spec** — machine-readable API contract for client teams

@@ -23,12 +23,12 @@ RSpec.describe "Apps API", type: :request do
       expect(app.keys).to contain_exactly("id", "name", "tagline", "image_url")
     end
 
-    it "returns apps in a stable order by id" do
+    it "returns apps in alphabetical order by name" do
       get "/v1/apps"
 
       json = JSON.parse(response.body)
-      ids = json["apps"].map { |a| a["id"] }
-      expect(ids).to eq(ids.sort)
+      names = json["apps"].map { |a| a["name"] }
+      expect(names).to eq(names.sort)
     end
 
     context "with a search query" do

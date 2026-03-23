@@ -8,6 +8,6 @@ class CreateApps < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_index :apps, :name
+    add_index :apps, :name  # supports ORDER BY name for alphabetical browsing
   end
 end

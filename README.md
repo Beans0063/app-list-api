@@ -167,4 +167,4 @@ spec/
 
 ## Notes
 
-See [NOTES.md](../NOTES.md) for a full account of architectural decisions, trade-offs, and what would be added with more time.
+See [NOTES.md](NOTES.md) for a full account of architectural decisions, trade-offs, and what would be added with more time.
