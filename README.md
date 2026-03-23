@@ -2,63 +2,6 @@
 
 A Rails API that vends a list of apps in JSON format, designed to be consumed by browser-based and iOS clients. Built as part of a take-home engineering exercise.
 
-## Endpoints
-
-All endpoints are namespaced under `/v1/`.
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/v1/apps` | List all apps (paginated) |
-| `GET` | `/v1/apps?q=search` | Search apps by name or tagline |
-| `GET` | `/v1/apps?page=2&per_page=10` | Paginate results |
-| `GET` | `/v1/apps/:id` | Fetch a single app |
-| `GET` | `/up` | Health check (verifies DB connectivity) |
-
-### Example Responses
-
-**`GET /v1/apps`**
-```json
-{
-  "apps": [
-    {
-      "id": 1,
-      "name": "Picnic Basket",
-      "tagline": "The best way to fill up your picnic basket!",
-      "image_url": "https://picsum.photos/seed/picnic-basket/200"
-    }
-  ],
-  "meta": {
-    "page": 1,
-    "per_page": 20,
-    "total": 8
-  }
-}
-```
-
-**`GET /v1/apps/1`**
-```json
-{
-  "id": 1,
-  "name": "Picnic Basket",
-  "tagline": "The best way to fill up your picnic basket!",
-  "image_url": "https://picsum.photos/seed/picnic-basket/200"
-}
-```
-
-**`GET /v1/apps/999` (not found)**
-```json
-{ "error": "App not found" }
-```
-
-### Pagination
-
-The list endpoint returns paginated results by default:
-
-- `page` — page number (default: 1, minimum: 1)
-- `per_page` — results per page (default: 20, maximum: 100)
-
-The `meta` object in the response includes `page`, `per_page`, and `total` so clients can render pagination controls.
-
 ## Requirements
 
 - Ruby 3.3.6
@@ -79,13 +22,116 @@ bin/rails server
 
 The API will be available at `http://localhost:3000`.
 
+## Endpoints
+
+All endpoints are namespaced under `/v1/`.
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/v1/apps` | List all apps (paginated) |
+| `GET` | `/v1/apps?q=search` | Search apps by name or tagline |
+| `GET` | `/v1/apps/:id` | Fetch a single app |
+| `GET` | `/up` | Health check (verifies DB connectivity) |
+
+### Try it out
+
+```bash
+# List all apps
+curl http://localhost:3000/v1/apps
+
+# Search for an app
+curl "http://localhost:3000/v1/apps?q=picnic"
+
+# Paginate (page 2, 5 per page)
+curl "http://localhost:3000/v1/apps?page=2&per_page=5"
+
+# Fetch a single app
+curl http://localhost:3000/v1/apps/1
+
+# Health check
+curl http://localhost:3000/up
+```
+
+### Search
+
+Search is case-insensitive and matches against both `name` and `tagline` fields. Pass the `q` parameter:
+
+```
+GET /v1/apps?q=picnic
+```
+
+Returns all apps where "picnic" appears anywhere in the name or tagline.
+
+### Pagination
+
+The list endpoint returns paginated results by default:
+
+- `page` — page number (default: 1, minimum: 1)
+- `per_page` — results per page (default: 20, maximum: 100)
+
+The `meta` object in the response includes `page`, `per_page`, and `total` so clients can render pagination controls.
+
+### Response Format
+
+**Success — list (200)**
+```json
+{
+  "apps": [
+    {
+      "id": 1,
+      "name": "Picnic Basket",
+      "tagline": "The best way to fill up your picnic basket!",
+      "image_url": "https://picsum.photos/seed/picnic-basket/200"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "per_page": 20,
+    "total": 8
+  }
+}
+```
+
+**Success — single app (200)**
+```json
+{
+  "id": 1,
+  "name": "Picnic Basket",
+  "tagline": "The best way to fill up your picnic basket!",
+  "image_url": "https://picsum.photos/seed/picnic-basket/200"
+}
+```
+
+### Error Responses
+
+All errors return a JSON object with an `error` key.
+
+| Status | Meaning | Example |
+|--------|---------|---------|
+| `400` | Invalid parameters (array params, search query too long) | `{ "error": "Invalid parameter: q" }` |
+| `404` | App not found or unmatched route | `{ "error": "App not found" }` |
+| `500` | Unexpected server error | `{ "error": "Internal server error" }` |
+| `503` | Health check failed (DB unreachable) | `{ "error": "Database connection failed" }` |
+
 ## Running Tests
 
 ```bash
 bundle exec rspec
 ```
 
-32 examples covering request specs for all endpoints (pagination, search, input validation, error handling, health check) and model specs for validations and the search scope. Brakeman and RuboCop pass with zero warnings.
+32 examples covering request specs for all endpoints (pagination, search, input validation, error handling, health check) and model specs for validations and the search scope.
+
+## Linting and Security
+
+```bash
+# Static security analysis
+bundle exec brakeman -q
+
+# Style linting
+bundle exec rubocop
+```
+
+Both pass with zero warnings.
 
 ## Project Structure
 
